@@ -6,6 +6,14 @@ import { Paso3 } from '@/components/paso3'
 import { Paso4 } from '@/components/paso4'
 import { Paso5 } from '@/components/paso5'
 import { Paso6 } from '@/components/paso6'
+import { Paso1mp } from '@/components/Paso1_mp'
+import { Paso1Repasomp } from '@/components/Paso1Repaso_mp'
+import { Paso2mp } from '@/components/Paso2_mp'
+import { Paso3mp } from '@/components/paso3_mp'
+import { Paso4mp } from '@/components/paso4_mp'
+import { Paso5mp } from '@/components/paso5_mp'
+import { Paso6mp } from '@/components/paso6_mp'
+import { Paso4Volumenmp } from '@/components/paso4Volumen_mp'
 
 // ┌──────────────────────────────────────────────────────────────────────┐
 // │  Cambia este número y guarda (Ctrl+S) para navegar entre pasos.     │
@@ -16,7 +24,7 @@ import { Paso6 } from '@/components/paso6'
 // │  5  Formulario con validación — agregar servidor                    │
 // │  6  KeyboardAvoidingView — formulario sin tapado de teclado         │
 // └──────────────────────────────────────────────────────────────────────┘
-const PASO = 6
+const PASO: number = 7   // 7-12 = Paso1_mp … paso6_mp, 13 = repaso mp, 14 = aforo (paso4Volumen_mp)
 
 export default function Index() {
   switch (PASO) {
@@ -32,6 +40,23 @@ export default function Index() {
       return <Paso5 />
     case 6:
       return <Paso6/>
+    // ── mp: transporte público ──
+    case 7:
+      return <Paso1mp />
+    case 8:
+      return <Paso2mp />
+    case 9:
+      return <Paso3mp />
+    case 10:
+      return <Paso4mp />
+    case 11:
+      return <Paso5mp />
+    case 12:
+      return <Paso6mp />
+    case 13:
+      return <Paso1Repasomp />
+    case 14:
+      return <Paso4Volumenmp />
     default:
       return (
         <View style={styles.centrado}>

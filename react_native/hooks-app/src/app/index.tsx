@@ -13,6 +13,11 @@ import { Paso5 } from './paso5'
 import { Paso6 } from './paso6'
 import { Paso7 } from './paso7'
 import { Paso8 } from './paso8'
+import { Paso5mp } from './paso5_mp'
+import { Paso6mp } from './paso6_mp'
+import { Paso7mp } from './paso7_mp'
+import { Paso8mp } from './paso8_mp'
+import { Paso3Sumamp } from './paso3Suma_mp'
 
 // ┌──────────────────────────────────────────────────────────────────┐
 // │  Cambia este número y guarda (Ctrl+S) para navegar entre pasos. │
@@ -23,7 +28,7 @@ import { Paso8 } from './paso8'
 // │  5  Paso 5  Custom hook — useConexionSimulada                    │
 // │  6  Paso 6  Ejemplo combinado — pantalla de estado del servidor  │
 // └──────────────────────────────────────────────────────────────────┘
-const PASO = 13
+const PASO: number = 17   // 14-17 = paso5_mp … paso8_mp, 18 = paso3Suma_mp (transporte público)
 
 export default function Index() {
   switch (PASO) {
@@ -53,6 +58,16 @@ export default function Index() {
       return <Paso7 />
     case 13:
       return <Paso8 />
+    case 14:
+      return <Paso5mp />
+    case 15:
+      return <Paso6mp />
+    case 16:
+      return <Paso7mp />
+    case 17:
+      return <Paso8mp />
+    case 18:
+      return <Paso3Sumamp />
     default:
       return (
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>

@@ -6,15 +6,15 @@ interface Alerta {
   id:      string
   nivel:   'crítico' | 'advertencia' | 'info'
   mensaje: string
-  host:    string
+  unidad:  string
   tiempo:  string
 }
 
 const ALERTAS: Alerta[] = [
-  { id: '1', nivel: 'crítico',     mensaje: 'Disco al 92 %',         host: 'worker-01',   tiempo: 'hace 2 min' },
-  { id: '2', nivel: 'crítico',     mensaje: 'CPU sostenida > 90 %',  host: 'worker-01',   tiempo: 'hace 5 min' },
-  { id: '3', nivel: 'advertencia', mensaje: 'RAM > 75 %',            host: 'cache-01',    tiempo: 'hace 18 min' },
-  { id: '4', nivel: 'info',        mensaje: 'Backup completado',     host: 'storage-nas', tiempo: 'hace 1 h' },
+  { id: '1', nivel: 'crítico',     mensaje: 'Unidad detenida por avería', unidad: 'Eco-07',   tiempo: 'hace 2 min' },
+  { id: '2', nivel: 'crítico',     mensaje: 'Sobrecupo en estación La Marín', unidad: 'Trole-02', tiempo: 'hace 5 min' },
+  { id: '3', nivel: 'advertencia', mensaje: 'Retraso de 12 minutos',      unidad: 'Alim-12',  tiempo: 'hace 18 min' },
+  { id: '4', nivel: 'info',        mensaje: 'Mantenimiento completado',   unidad: 'Metro-03', tiempo: 'hace 1 h' },
 ]
 
 const COLOR_NIVEL: Record<Alerta['nivel'], string> = {
@@ -25,7 +25,7 @@ const COLOR_NIVEL: Record<Alerta['nivel'], string> = {
 
 export default function TabAlertas() {
   return (
-    <View style={{ flex: 1, backgroundColor: '#f0f4f8' }}>
+    <View style={{ flex: 1, backgroundColor: '#fff8e1' }}>
       <Stack.Screen options={{ title: 'Alertas' }} />
       <FlatList
         data={ALERTAS}
@@ -40,7 +40,7 @@ export default function TabAlertas() {
               <Text style={estAlertas.tiempo}>{item.tiempo}</Text>
             </View>
             <Text style={estAlertas.mensaje}>{item.mensaje}</Text>
-            <Text style={estAlertas.host}>{item.host}</Text>
+            <Text style={estAlertas.unidad}>{item.unidad}</Text>
           </View>
         )}
       />
@@ -67,7 +67,7 @@ const estAlertas = StyleSheet.create({
     paddingVertical: 3,
   },
   badgeTexto: { color: '#fff', fontSize: 11, fontWeight: '700' },
-  tiempo:     { fontSize: 12, color: '#90a4ae' },
+  tiempo:     { fontSize: 12, color: '#a1887f' },
   mensaje:    { fontSize: 14, color: '#1a1a1a', fontWeight: '500' },
-  host:       { fontSize: 12, color: '#1565c0', fontFamily: 'monospace' },
+  unidad:     { fontSize: 12, color: '#e65100', fontFamily: 'monospace' },
 })

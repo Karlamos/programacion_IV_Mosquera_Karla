@@ -1,11 +1,11 @@
-// app/_layout.tsx — versión actualizada
+// app/_layout.tsx — versión transporte público
 import { Stack } from 'expo-router'
 
 export default function RootLayout() {
   return (
     <Stack
       screenOptions={{
-        headerStyle:      { backgroundColor: '#1565c0' },
+        headerStyle:      { backgroundColor: '#e65100' },
         headerTintColor:  '#ffffff',
         headerTitleStyle: { fontWeight: '700' },
       }}
@@ -16,9 +16,9 @@ export default function RootLayout() {
         name="(modals)/agregar"
         options={{
           presentation:  'modal',
-          title:         'Agregar servidor',
-          headerStyle:   { backgroundColor: '#263238' },
-          headerTintColor: '#eceff1',
+          title:         'Agregar unidad',
+          headerStyle:   { backgroundColor: '#3e2723' },
+          headerTintColor: '#efebe9',
         }}
       />
     </Stack>

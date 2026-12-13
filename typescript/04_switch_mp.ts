@@ -30,11 +30,11 @@ switch (personaje) {
 
 type TiposUnidad = "Autobus" | "Metro" | "Bicicleta";
 
-let jedi: TiposUnidad = "Autobus";
+let tipoUnidad: TiposUnidad = "Autobus";
 let nivelFuerza: number = 100;
 let tieneSable : boolean = true;
 
-switch (jedi) { 
+switch (tipoUnidad) { 
     case "Autobus":
         if (nivelFuerza >= 80 && tieneSable) {
             console.log("El autobus cuenta con alta capacidad");
