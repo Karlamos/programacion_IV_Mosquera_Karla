@@ -153,16 +153,10 @@ fun Paso03_NavigationScreen() {
             // ── Ruta: detalle — recibe 'id' como argumento ─────────────────
             composable(
                 route     = Ruta.Detalle.path,
-                arguments = listOf(
-                    navArgument("id") { type = NavType.IntType }
-                )
-            ) { backStackEntry ->
-                // Extraemos el argumento del back stack
-                val id = backStackEntry.arguments?.getInt("id") ?: return@composable
-                DetalleProductoSimple(
-                    productoId = id,
-                    onVolver   = { navController.popBackStack() }
-                )
+                arguments = listOf(navArgument("id") { type = NavType.IntType })
+            ) {
+                // Navigation pasa el SavedStateHandle automáticamente al DetalleViewModel
+                PantallaDetalle(onVolver = { navController.popBackStack() })
             }
 
             // ── Ruta: perfil ───────────────────────────────────────────────
