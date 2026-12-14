@@ -10,7 +10,7 @@ interface TarjetaUnidadProps {
 function TarjetaUnidad({ nombre, capacidad, tipo, estado }: TarjetaUnidadProps) {
   return (
     <View style={styles.tarjeta}>
-      <Text style={styles.nombreUnidad}>{nombre}</Text>
+      <Text style={styles.nombreServidor}>{nombre}</Text>
       <Text style={styles.datoDireccion}>{capacidad}</Text>
       <Text style={styles.datoSistema}>{tipo}</Text>
       <Text style={styles.datoSistema}>{estado ?? 'sin estado'}</Text>
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
-  nombreUnidad: {
+  nombreServidor: {
     fontSize: 16,
     fontWeight: '600',
     color: '#1a1a1a',

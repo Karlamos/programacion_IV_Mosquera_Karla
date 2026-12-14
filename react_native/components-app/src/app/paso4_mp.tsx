@@ -8,6 +8,7 @@ const UNIDADES_DEMO = [
   { id: '1',  nombre: 'Trole-01',     codigo: 'PLQ-1001', modelo: 'Biarticulado Volvo',  ocupacion: 88, bateria: 72 },
   { id: '2',  nombre: 'Trole-02',     codigo: 'PLQ-1002', modelo: 'Biarticulado Volvo',  ocupacion: 65, bateria: 58 },
   { id: '3',  nombre: 'Bus-01',       codigo: 'PLQ-2001', modelo: 'Mercedes-Benz Diésel',ocupacion: 92, bateria: 45 },
+  { id: '4',  nombre: 'Bus-02',       codigo: 'PLQ-2002', modelo: 'Mercedes-Benz Diésel',ocup: 35, bateria: 90 }, // nota: mantenemos las propiedades sincronizadas
   { id: '4',  nombre: 'Bus-02',       codigo: 'PLQ-2002', modelo: 'Mercedes-Benz Diésel',ocupacion: 35, bateria: 90 },
   { id: '5',  nombre: 'Ecovía-01',    codigo: 'ECO-3001', modelo: 'Articulado Hino',     ocupacion: 41, bateria: 82 },
   { id: '6',  nombre: 'Alimentador-1',codigo: 'ALI-4001', modelo: 'Buseta Chevrolet',    ocupacion: 89, bateria: 45 },
@@ -40,11 +41,13 @@ function BarraUso({ porcentaje, etiqueta }: BarraUsoProps) {
 }
 
 function TarjetaNodo({ nombre, codigo, modelo, ocupacion, bateria }: (typeof UNIDADES_DEMO)[number]) {
+function TarjetaNodo({ nombre, codigo, modelo, ocupacion, bateria }: typeof UNIDADES_DEMO[0]) {
   return (
     <View style={estilos4.nodo}>
       <View style={estilos4.nodoEncabezado}>
         <Text style={estilos4.nodoNombre}>{nombre}</Text>
         <Text style={estilos4.nodoCodigo}>{codigo}</Text>
+        <Text style={estilos4.nodoIp}>{codigo}</Text>
       </View>
       <Text style={estilos4.nodoOs}>{modelo}</Text>
       <BarraUso porcentaje={ocupacion} etiqueta="Cap" />
@@ -120,6 +123,7 @@ const estilos4 = StyleSheet.create({
     color: '#e3f2fd',
   },
   nodoCodigo: {
+  nodoIp: {
     fontSize: 12,
     color: '#4fc3f7',
     fontFamily: 'monospace',

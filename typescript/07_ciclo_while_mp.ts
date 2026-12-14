@@ -17,6 +17,17 @@ while (intentosValidacion < 10) {
         console.log(`Validación ${intentosValidacion}: ¡Aprobada! Total aprobadas: ${validacionesAprobadas}`);
     } else {
         console.log(`Validación ${intentosValidacion}: Rechazada. Total aprobadas: ${validacionesAprobadas}`);
+let disparosNave = 0;
+let aciertosNave = 0;
+
+while (disparosNave < 10) {
+    disparosNave++;
+    let acierto = Math.random() < 0.5;
+    if (acierto) {
+        aciertosNave++;
+        console.log(`Validación ${disparosNave}: ¡Aprobada! Total aprobadas: ${aciertosNave}`);
+    } else {
+        console.log(`Validación ${disparosNave}: Rechazada. Total aprobadas: ${aciertosNave}`);
     }
 }
 
@@ -27,12 +38,14 @@ do {
 } while (guerras < 5);
 
 interface Unidad {
+interface Nave {
     nombre: string;
     tipo: string;
     velocidad: number;
 }
 
 const unidadesRevisadas: Unidad[] = [
+const navesEscanadas: Nave[] = [
     { nombre: "Trolebus 01", tipo: "Electrico", velocidad: 1050 },
     { nombre: "Ecovia 02", tipo: "Articulado", velocidad: 1200 },
     { nombre: "Metro L1", tipo: "Subterraneo", velocidad: 900 },
@@ -50,5 +63,15 @@ while (indice < unidadesRevisadas.length) {
         break;
     }
     console.log(`Unidad: ${unidad.nombre}, Tipo: ${unidad.tipo}, Velocidad: ${unidad.velocidad}`);
+while (indice < navesEscanadas.length) {
+    const nave = navesEscanadas[indice];
+    if (nave?.tipo === "Electrico") {
+        indice++;
+        continue;
+    }
+    if (nave?.velocidad < 1000) {
+        break;
+    }
+    console.log(`Unidad: ${nave.nombre}, Tipo: ${nave.tipo}, Velocidad: ${nave.velocidad}`);
     indice++;
 }

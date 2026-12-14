@@ -51,6 +51,7 @@ export function Paso6mp() {
         <View>
           <Text style={estilos6.cabNombre}>Trole-01</Text>
           <Text style={estilos6.cabCodigo}>PLQ-1001 · Biarticulado Volvo</Text>
+          <Text style={estilos6.cabIp}>PLQ-1001 · Biarticulado Volvo</Text>
         </View>
         <BadgeEstado estado="activo" mostrarIcono tamaño={12} />
       </View>
@@ -148,6 +149,7 @@ const estilos6 = StyleSheet.create({
     color: '#1a237e',
   },
   cabCodigo: {
+  cabIp: {
     fontSize: 12,
     color: '#78909c',
     fontFamily: 'monospace',

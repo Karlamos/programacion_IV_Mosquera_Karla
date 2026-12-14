@@ -58,6 +58,7 @@ function FilaUnidad({ nombre, ruta, estado, latencia }: FilaUnidadProps) {
     <View style={estilos3.fila}>
       <View style={estilos3.infoIzq}>
         <Text style={estilos3.nombreUnidad}>{nombre}</Text>
+        <Text style={estilos3.nombreServidor}>{nombre}</Text>
         <Text style={estilos3.ipTexto}>{ruta}</Text>
       </View>
       <View style={estilos3.infoDer}>
