@@ -19,7 +19,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,9 +55,9 @@ private data class MenuDestino(
 @Composable
 fun PantallaMenu(navController: NavController) {
     val destinos = listOf(
-        MenuDestino("gps",       "GPS",        "Coordenadas y altitud en vivo",  Icons.Default.LocationOn),
-        MenuDestino("sensores",  "Sensores",   "Acelerómetro y luz ambiente",    Icons.Default.Sensors),
-        MenuDestino("dashboard", "Dashboard",  "Vista unificada de hardware",    Icons.Default.Dashboard)
+        MenuDestino("gps",       "Paradas cercanas",   "Coordenadas en vivo",  Icons.Default.LocationOn),
+        MenuDestino("sensores",  "Vibración",          "Acelerómetro y luz",   Icons.Default.Sensors),
+        MenuDestino("dashboard", "Panel del conductor","Estado en vivo",       Icons.Default.Dashboard)
     )
 
     Scaffold(
@@ -88,7 +88,7 @@ fun PantallaMenu(navController: NavController) {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        Icons.Default.Memory,
+                        Icons.Default.DirectionsBus,
                         contentDescription = null,
                         modifier = Modifier.size(44.dp),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer
@@ -99,13 +99,13 @@ fun PantallaMenu(navController: NavController) {
             Spacer(Modifier.height(16.dp))
 
             Text(
-                "Hardware en tiempo real",
+                "Estado del vehículo",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
             Text(
-                "Selecciona un módulo para explorar",
+                "Ubicación, sensores y estado en vivo",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
