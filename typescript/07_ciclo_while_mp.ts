@@ -6,6 +6,17 @@ while (memoriaDroide < memoriaDroideMax) {
     memoriaDroide += 256;
 }
 
+let intentosValidacion = 0;
+let validacionesAprobadas = 0;
+
+while (intentosValidacion < 10) {
+    intentosValidacion++;
+    let acierto = Math.random() < 0.5;
+    if (acierto) {
+        validacionesAprobadas++;
+        console.log(`Validación ${intentosValidacion}: ¡Aprobada! Total aprobadas: ${validacionesAprobadas}`);
+    } else {
+        console.log(`Validación ${intentosValidacion}: Rechazada. Total aprobadas: ${validacionesAprobadas}`);
 let disparosNave = 0;
 let aciertosNave = 0;
 
@@ -26,12 +37,14 @@ do {
     console.log(`Inspección número: ${guerras}`);
 } while (guerras < 5);
 
+interface Unidad {
 interface Nave {
     nombre: string;
     tipo: string;
     velocidad: number;
 }
 
+const unidadesRevisadas: Unidad[] = [
 const navesEscanadas: Nave[] = [
     { nombre: "Trolebus 01", tipo: "Electrico", velocidad: 1050 },
     { nombre: "Ecovia 02", tipo: "Articulado", velocidad: 1200 },
@@ -40,6 +53,16 @@ const navesEscanadas: Nave[] = [
 ];
 
 let indice = 0;
+while (indice < unidadesRevisadas.length) {
+    const unidad = unidadesRevisadas[indice];
+    if (unidad?.tipo === "Electrico") {
+        indice++;
+        continue;
+    }
+    if (unidad?.velocidad < 1000) {
+        break;
+    }
+    console.log(`Unidad: ${unidad.nombre}, Tipo: ${unidad.tipo}, Velocidad: ${unidad.velocidad}`);
 while (indice < navesEscanadas.length) {
     const nave = navesEscanadas[indice];
     if (nave?.tipo === "Electrico") {

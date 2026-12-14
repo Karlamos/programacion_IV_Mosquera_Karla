@@ -56,10 +56,10 @@ export function Paso4mp() {
               width: anchoTarjeta,
             }]}
           >
-            <Text style={[styles.nombreServidor, { color: colores.texto }]}>
+            <Text style={[styles.nombreUnidad, { color: colores.texto }]}>
               {unidad.nombre}
             </Text>
-            <Text style={[styles.ipServidor, { color: colores.detalle }]}>
+            <Text style={[styles.codigoUnidad, { color: colores.detalle }]}>
               {unidad.codigo}
             </Text>
             <Text style={{
@@ -176,13 +176,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
   },
-  nombreServidor: {
+  nombreUnidad: {
     width: '100%',
     paddingVertical: 14,
     borderRadius: 8,
     alignItems: 'center',
   },
-  ipServidor: {
+  codigoUnidad: {
     width: '100%',
     paddingVertical: 14,
     borderRadius: 8,

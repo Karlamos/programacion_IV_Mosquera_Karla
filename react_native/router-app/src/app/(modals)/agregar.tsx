@@ -3,44 +3,44 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { router } from 'expo-router'
 import { useState } from 'react'
 
-export default function ModalAgregarServidor() {
-  const [nombre, setNombre] = useState('')
-  const [ip,     setIp]     = useState('')
+export default function ModalAgregarUnidad() {
+  const [codigo, setCodigo] = useState('')
+  const [placa,  setPlaca]  = useState('')
 
   function guardar() {
-    if (!nombre.trim() || !ip.trim()) return
+    if (!codigo.trim() || !placa.trim()) return
     // En una app real: persistes en el store o llamas a la API
-    console.log('Nuevo servidor:', { nombre, ip })
+    console.log('Nueva unidad:', { codigo, placa })
     router.back()   // cierra el modal
   }
 
   return (
     <View style={styles.contenedor}>
       <Text style={styles.instruccion}>
-        Ingresa los datos del nuevo nodo de infraestructura.
+        Ingresa los datos de la nueva unidad de la flota.
       </Text>
 
       <View style={styles.grupo}>
-        <Text style={styles.etiqueta}>Nombre del host</Text>
+        <Text style={styles.etiqueta}>Código de la unidad</Text>
         <TextInput
           style={styles.input}
-          value={nombre}
-          onChangeText={setNombre}
-          placeholder="ej. prod-api-03"
-          placeholderTextColor="#90a4ae"
+          value={codigo}
+          onChangeText={setCodigo}
+          placeholder="ej. Trole-06"
+          placeholderTextColor="#a1887f"
           autoCapitalize="none"
         />
       </View>
 
       <View style={styles.grupo}>
-        <Text style={styles.etiqueta}>Dirección IP</Text>
+        <Text style={styles.etiqueta}>Placa</Text>
         <TextInput
           style={styles.input}
-          value={ip}
-          onChangeText={setIp}
-          placeholder="ej. 10.0.2.60"
-          placeholderTextColor="#90a4ae"
-          keyboardType="decimal-pad"
+          value={placa}
+          onChangeText={(v) => setPlaca(v.toUpperCase())}
+          placeholder="ej. PQA-1006"
+          placeholderTextColor="#a1887f"
+          autoCapitalize="characters"
         />
       </View>
 
@@ -48,7 +48,7 @@ export default function ModalAgregarServidor() {
         style={({ pressed }) => [styles.boton, pressed && styles.botonPresionado]}
         onPress={guardar}
       >
-        <Text style={styles.botonTexto}>Registrar servidor</Text>
+        <Text style={styles.botonTexto}>Registrar unidad</Text>
       </Pressable>
 
       <Pressable onPress={() => router.back()}>
@@ -61,31 +61,31 @@ export default function ModalAgregarServidor() {
 const styles = StyleSheet.create({
   contenedor: {
     flex: 1,
-    backgroundColor: '#263238',
+    backgroundColor: '#3e2723',
     padding: 24,
     gap: 20,
   },
-  instruccion: { fontSize: 14, color: '#90a4ae', lineHeight: 20 },
+  instruccion: { fontSize: 14, color: '#bcaaa4', lineHeight: 20 },
   grupo:       { gap: 6 },
-  etiqueta:    { fontSize: 13, color: '#b0bec5', fontWeight: '500' },
+  etiqueta:    { fontSize: 13, color: '#d7ccc8', fontWeight: '500' },
   input: {
-    backgroundColor: '#37474f',
+    backgroundColor: '#4e342e',
     borderRadius: 8,
     padding: 12,
     fontSize: 15,
-    color: '#eceff1',
+    color: '#efebe9',
     fontFamily: 'monospace',
     borderWidth: 1,
-    borderColor: '#546e7a',
+    borderColor: '#6d4c41',
   },
   boton: {
-    backgroundColor: '#1565c0',
+    backgroundColor: '#e65100',
     borderRadius: 8,
     padding: 14,
     alignItems: 'center',
     marginTop: 4,
   },
-  botonPresionado: { backgroundColor: '#0d47a1' },
+  botonPresionado: { backgroundColor: '#bf360c' },
   botonTexto:      { color: '#fff', fontWeight: '700', fontSize: 16 },
-  cancelar:        { textAlign: 'center', color: '#78909c', fontSize: 14, padding: 8 },
+  cancelar:        { textAlign: 'center', color: '#a1887f', fontSize: 14, padding: 8 },
 })

@@ -4,8 +4,8 @@ import { StyleSheet, Text, View } from 'react-native'
 export default function Inicio() {
   return (
     <View style={styles.contenedor}>
-      <Text style={styles.titulo}>Panel de Servidores</Text>
-      <Text style={styles.subtitulo}>Centro de operaciones de red</Text>
+      <Text style={styles.titulo}>Transporte Público Quito</Text>
+      <Text style={styles.subtitulo}>Centro de control de flota</Text>
     </View>
   )
 }
@@ -15,16 +15,16 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f0f4f8',
+    backgroundColor: '#fff8e1',
     gap: 8,
   },
   titulo: {
     fontSize: 24,
     fontWeight: '700',
-    color: '#1a237e',
+    color: '#bf360c',
   },
   subtitulo: {
     fontSize: 15,
-    color: '#546e7a',
+    color: '#6d4c41',
   },
 })

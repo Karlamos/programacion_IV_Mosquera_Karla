@@ -40,11 +40,13 @@ function BarraUso({ porcentaje, etiqueta }: BarraUsoProps) {
   )
 }
 
+function TarjetaNodo({ nombre, codigo, modelo, ocupacion, bateria }: (typeof UNIDADES_DEMO)[number]) {
 function TarjetaNodo({ nombre, codigo, modelo, ocupacion, bateria }: typeof UNIDADES_DEMO[0]) {
   return (
     <View style={estilos4.nodo}>
       <View style={estilos4.nodoEncabezado}>
         <Text style={estilos4.nodoNombre}>{nombre}</Text>
+        <Text style={estilos4.nodoCodigo}>{codigo}</Text>
         <Text style={estilos4.nodoIp}>{codigo}</Text>
       </View>
       <Text style={estilos4.nodoOs}>{modelo}</Text>
@@ -120,6 +122,7 @@ const estilos4 = StyleSheet.create({
     fontWeight: '700',
     color: '#e3f2fd',
   },
+  nodoCodigo: {
   nodoIp: {
     fontSize: 12,
     color: '#4fc3f7',
