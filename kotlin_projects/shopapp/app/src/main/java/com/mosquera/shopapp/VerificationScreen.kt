@@ -1,4 +1,4 @@
-package com.shopapp
+package com.mosquera.shopapp
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -38,7 +38,7 @@ import com.mosquera.shopapp.theme.TextFaint
 import com.mosquera.shopapp.theme.TextPrimary
 import com.mosquera.shopapp.theme.TextSecondary
 import com.mosquera.shopapp.theme.Warning
-import com.mosquera.shopapp.buildConfigField
+import com.mosquera.shopapp.BuildConfig
 
 @Composable
 fun VerificationScreen() {
@@ -77,7 +77,7 @@ fun VerificationScreen() {
                     "Material 3" to "✓",
                     "Hilt" to "2.52",
                     "Retrofit" to "2.11.0",
-                    "API URL" to buildConfigField.API_BASE_URL,
+                    "API URL" to BuildConfig.API_BASE_URL,
                 ),
             )
 
