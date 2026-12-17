@@ -1,4 +1,4 @@
-
+package com.mosquera.shopapp
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

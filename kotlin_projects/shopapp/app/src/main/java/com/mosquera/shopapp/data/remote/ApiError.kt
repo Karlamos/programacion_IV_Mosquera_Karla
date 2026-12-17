@@ -2,7 +2,6 @@ package com.mosquera.shopapp.data.remote
 
 import com.google.gson.JsonParser
 import okhttp3.ResponseBody
-import com.higuera.shopapp.data.remote.parseApiError
 
 /**
  * Error ya traducido a algo que se le puede mostrar a una persona.
@@ -15,7 +14,7 @@ import com.higuera.shopapp.data.remote.parseApiError
  */
 data class ApiError(
     val status: Int,
-    val message: String,
+    override val message: String,
     val fieldErrors: Map<String, List<String>> = emptyMap(),
 ) : Exception(message)
 
